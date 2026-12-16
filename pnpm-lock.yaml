@@ -13,9 +13,6 @@ importers:
 
   .:
     devDependencies:
-      '@types/react':
-        specifier: ~19.3.0
-        version: 19.3.0
       prettier:
         specifier: ^3.8.3
         version: 3.9.6
