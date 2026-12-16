@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 import os from "node:os";
+
 import { loadConfig, saveConfig, getConfigPath } from "./config.js";
-import { registry } from "./registry.js";
 import { GatewayConnection } from "./connection.js";
+import { showDaemonStatus, runDoctor } from "./doctor.js";
 import { initDaemonLogger, tailLogs } from "./logger.js";
-import { addWorkspace, listWorkspaces, removeWorkspace } from "./workspace.js";
+import { registry } from "./registry.js";
+import { resetConfiguration } from "./reset.js";
 import {
   installService,
   startService,
@@ -18,8 +20,7 @@ import {
   isPidAlive,
 } from "./service.js";
 import { exposePort } from "./tunnel.js";
-import { showDaemonStatus, runDoctor } from "./doctor.js";
-import { resetConfiguration } from "./reset.js";
+import { addWorkspace, listWorkspaces, removeWorkspace } from "./workspace.js";
 
 async function printBanner() {
   console.log(`
@@ -189,7 +190,7 @@ async function pairMachine(flags: Record<string, string>) {
   }
 
   // --- Reverse Daemon-First Pairing Flow (Scan from Mobile & Done) ---
-  const httpGateway = (flags.gateway || config.gatewayUrl || "https://gateway.cloud-agent.abhishekkkk.in")
+  const httpGateway = (flags.gateway || config.gatewayUrl || "https://gateway.cloud-agent.abhishekjangid.xyz")
     .replace(/^wss:\/\//i, "https://")
     .replace(/^ws:\/\//i, "http://")
     .replace(/\/daemon\/ws\/?$/, "");
