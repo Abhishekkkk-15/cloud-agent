@@ -96,7 +96,7 @@ export const ServerSettingsModal: React.FC<ServerSettingsModalProps> = ({
       setPushFeedbackMessage(null);
       setTokenCopied(false);
       if (activeTab === 'notifications' && !isExpoGo && !isPushRegistered) {
-        registerPushNotifications().catch(() => {});
+        registerPushNotifications().catch(() => { });
       }
     }
   }, [visible, currentGatewayUrl, activeTab, isExpoGo, isPushRegistered]);
@@ -296,7 +296,7 @@ export const ServerSettingsModal: React.FC<ServerSettingsModalProps> = ({
               const tab = val as 'gateway' | 'notifications';
               setActiveTab(tab);
               if (tab === 'notifications' && !isExpoGo && !isPushRegistered) {
-                registerPushNotifications().catch(() => {});
+                registerPushNotifications().catch(() => { });
               }
             }}
             className="w-full"
@@ -375,7 +375,7 @@ export const ServerSettingsModal: React.FC<ServerSettingsModalProps> = ({
                 </Text>
                 <View className="flex-row flex-wrap gap-1.5">
                   {[
-                    { label: 'Cloud Gateway', url: 'https://gateway.cloud-agent.abhishekkkk.in' },
+                    { label: 'Cloud Gateway', url: 'https://gateway.cloud-agent.abhishekjangid.xyz' },
                     { label: 'ngrok Tunnel', url: 'https://unushered-chantal-unpsychotic.ngrok-free.dev' },
                     { label: 'Localhost (:8080)', url: 'http://127.0.0.1:8080' },
                     { label: 'Android Emulator', url: 'http://10.0.2.2:8080' },

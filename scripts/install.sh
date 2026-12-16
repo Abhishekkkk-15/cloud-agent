@@ -3,7 +3,7 @@
 # Cloud Agent Daemon Installer (Linux & macOS)
 # Installs 'ca' and 'cloud-agent-daemon' on your workstation, laptop, or VPS.
 # Usage:
-#   curl -fsSL https://gateway.cloud-agent.abhishekkkk.in/install.sh | bash
+#   curl -fsSL https://gateway.cloud-agent.abhishekjangid.xyz/install.sh | bash
 # ==============================================================================
 
 set -e

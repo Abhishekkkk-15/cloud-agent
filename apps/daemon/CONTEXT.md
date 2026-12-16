@@ -62,7 +62,7 @@ apps/daemon/src/
 
 ## ⚡ Runtime Data Flow
 
-1. **Outbound Dialing**: The daemon dials outbound to `wss://gateway.cloud-agent.abhishekkkk.in/daemon/ws` using machine credentials stored in `~/.cloud-agent/daemon.json`.
+1. **Outbound Dialing**: The daemon dials outbound to `wss://gateway.cloud-agent.abhishekjangid.xyz/daemon/ws` using machine credentials stored in `~/.cloud-agent/daemon.json`.
 2. **Persistent WebSocket Relay**: The Gateway hub routes RPC requests and streaming events directly between the mobile client and daemon over low-latency persistent WebSockets.
 3. **RPC Execution**: Mobile issues RPC requests (`sessions.list`, `agent.run`, `fs.read`, `auto_healer.approve`). The daemon invokes local tools and streams execution events (`text_chunk`, `thought`, `tool_call`, `tool_result`).
 4. **Zero-DB Invariant**: Transcripts are streamed line-by-line directly from the CLI's native disk storage (e.g. `~/.gemini/antigravity-cli/brain/...`).

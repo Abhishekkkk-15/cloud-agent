@@ -136,7 +136,7 @@ export async function exposePort(
   }
 
   // 2. Gateway Ephemeral Tunnel
-  const rawGateway = options.gateway || config.gatewayUrl || "https://gateway.cloud-agent.abhishekkkk.in";
+  const rawGateway = options.gateway || config.gatewayUrl || "https://gateway.cloud-agent.abhishekjangid.xyz";
   const httpGateway = rawGateway
     .replace(/^wss:\/\//i, "https://")
     .replace(/^ws:\/\//i, "http://")
@@ -171,7 +171,7 @@ export async function exposePort(
             console.log(qr);
           });
         }
-      } catch {}
+      } catch { }
     } else {
       console.warn(`\x1b[33mRemote tunnel registration returned HTTP ${res.status}: ${await res.text()}\x1b[0m`);
     }

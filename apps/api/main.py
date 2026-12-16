@@ -28,7 +28,7 @@ origins = [
     "http://localhost:8081",
     "http://127.0.0.1:8081",
     "http://localhost:8082",
-    "https://cloud-agent.abhishekkkk.in",
+    "https://cloud-agent.abhishekjangid.xyz",
 ]
 frontend_url = os.getenv("FRONTEND_URL")
 if frontend_url:

@@ -75,7 +75,7 @@ export async function runDoctor(): Promise<void> {
   }
 
   // 5. Gateway Connectivity Check
-  const httpGateway = (config.gatewayUrl || "https://gateway.cloud-agent.abhishekkkk.in")
+  const httpGateway = (config.gatewayUrl || "https://gateway.cloud-agent.abhishekjangid.xyz")
     .replace(/^wss:\/\//i, "https://")
     .replace(/^ws:\/\//i, "http://")
     .replace(/\/daemon\/ws\/?$/, "");

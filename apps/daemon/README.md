@@ -21,12 +21,12 @@ Install `ca` and `cloud-agent-daemon` globally on your computer with a single co
 
 ### 🐧 Linux & 🍎 macOS (Bash / Zsh)
 ```bash
-curl -fsSL https://gateway.cloud-agent.abhishekkkk.in/install.sh | bash
+curl -fsSL https://gateway.cloud-agent.abhishekjangid.xyz/install.sh | bash
 ```
 
 ### 🪟 Windows (PowerShell)
 ```powershell
-irm https://gateway.cloud-agent.abhishekkkk.in/install.ps1 | iex
+irm https://gateway.cloud-agent.abhishekjangid.xyz/install.ps1 | iex
 ```
 
 *Once installed, verify with:*

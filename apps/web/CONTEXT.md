@@ -54,5 +54,5 @@ apps/web/src/
 ## ⚡ Runtime Data Flow
 
 1. **Authentication**: Authenticates with `apps/gateway` via Google OAuth or developer token.
-2. **Gateway WebSocket**: Connects to `wss://gateway.cloud-agent.abhishekkkk.in/client/ws` to receive live machine telemetry and session turn streams.
+2. **Gateway WebSocket**: Connects to `wss://gateway.cloud-agent.abhishekjangid.xyz/client/ws` to receive live machine telemetry and session turn streams.
 3. **Responsive Layout**: Designed for wide monitors and tablets with sidebars, split-pane diff reviewers, and collapsible terminal drawers.

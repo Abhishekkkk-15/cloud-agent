@@ -27,12 +27,12 @@ Connect your laptop, development desktop, or cloud VPS to Cloud Agent in under 6
 
 ### 🐧 Linux & 🍎 macOS (Bash / Zsh)
 ```bash
-curl -fsSL https://gateway.cloud-agent.abhishekkkk.in/install.sh | bash
+curl -fsSL https://gateway.cloud-agent.abhishekjangid.xyz/install.sh | bash
 ```
 
 ### 🪟 Windows (PowerShell)
 ```powershell
-irm https://gateway.cloud-agent.abhishekkkk.in/install.ps1 | iex
+irm https://gateway.cloud-agent.abhishekjangid.xyz/install.ps1 | iex
 ```
 
 ### 📲 Instant Terminal Pairing

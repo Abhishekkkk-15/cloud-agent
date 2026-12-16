@@ -41,7 +41,7 @@ export function saveConfig(config: DaemonConfig): void {
   fs.writeFileSync(filePath, JSON.stringify(config, null, 2), "utf8");
 }
 
-export const DEFAULT_GATEWAY_WS_URL = "wss://gateway.cloud-agent.abhishekkkk.in/daemon/ws";
+export const DEFAULT_GATEWAY_WS_URL = "wss://gateway.cloud-agent.abhishekjangid.xyz/daemon/ws";
 
 export function ensureDefaultConfig(): DaemonConfig {
   const filePath = getConfigPath();
@@ -94,6 +94,6 @@ export function removeConfig(): void {
   if (fs.existsSync(filePath)) {
     try {
       fs.unlinkSync(filePath);
-    } catch {}
+    } catch { }
   }
 }

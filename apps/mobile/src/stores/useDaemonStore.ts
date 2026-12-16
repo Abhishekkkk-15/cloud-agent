@@ -123,7 +123,7 @@ function generateSessionId(): string {
 const envApiUrl = process.env.EXPO_PUBLIC_API_URL;
 const envGatewayUrl = process.env.EXPO_PUBLIC_GATEWAY_URL;
 
-export const DEFAULT_DEPLOYED_GATEWAY_URL = 'https://gateway.cloud-agent.abhishekkkk.in';
+export const DEFAULT_DEPLOYED_GATEWAY_URL = 'https://gateway.cloud-agent.abhishekjangid.xyz';
 
 export function isLocalhostOrLegacy(url: string | null | undefined): boolean {
   if (!url || !url.trim()) return true;
@@ -782,14 +782,14 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
 
   setTheme: (theme: 'dark' | 'light' | 'swiss') => {
     set({ theme });
-    AsyncStorage.setItem('cloud_agent_theme', theme).catch(() => {});
+    AsyncStorage.setItem('cloud_agent_theme', theme).catch(() => { });
   },
 
   toggleTheme: () => {
     const current = get().theme;
     const next = current === 'swiss' ? 'dark' : current === 'dark' ? 'light' : 'swiss';
     set({ theme: next });
-    AsyncStorage.setItem('cloud_agent_theme', next).catch(() => {});
+    AsyncStorage.setItem('cloud_agent_theme', next).catch(() => { });
   },
 
   openAutoHealerProposal: (proposal: AutoHealerProposal) => {
@@ -1063,14 +1063,14 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
       sessionConfig: { ...state.sessionConfig, ...newCfg },
       activeSession: state.activeSession
         ? {
-            ...state.activeSession,
-            ...(newCfg.model ? { model: newCfg.model } : {}),
-          }
+          ...state.activeSession,
+          ...(newCfg.model ? { model: newCfg.model } : {}),
+        }
         : null,
       sessions: state.activeSession && newCfg.model
         ? state.sessions.map((s) =>
-            s.id === state.activeSession!.id ? { ...s, model: newCfg.model! } : s
-          )
+          s.id === state.activeSession!.id ? { ...s, model: newCfg.model! } : s
+        )
         : state.sessions,
     }));
   },
@@ -1149,8 +1149,8 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
               isCodex && (state.sessionConfig.model?.startsWith('gemini') || state.sessionConfig.model?.startsWith('claude'))
                 ? defaultModel
                 : !isCodex && state.sessionConfig.model?.startsWith('gpt')
-                ? defaultModel
-                : state.sessionConfig.model || defaultModel,
+                  ? defaultModel
+                  : state.sessionConfig.model || defaultModel,
             effort: state.sessionConfig.effort || defaultEffort,
           },
         }));
@@ -1164,7 +1164,7 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
       hasInitializedGlobalListeners = true;
 
       // Initialize notification channels and request permission immediately on app startup
-      get().registerPushNotifications().catch(() => {});
+      get().registerPushNotifications().catch(() => { });
 
       // Subscribe to network connectivity state
       networkMonitor.subscribe((isOnline) => {
@@ -1196,7 +1196,7 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
           get().fetchCliCapabilities();
           get().fetchCliModels();
           get().reconcileActiveSession();
-          get().registerPushNotifications().catch(() => {});
+          get().registerPushNotifications().catch(() => { });
         }
       });
 
@@ -1248,7 +1248,7 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
               riskLevel: 'high',
             },
           });
-          notifyApprovalRequired(tool, cmd).catch(() => {});
+          notifyApprovalRequired(tool, cmd).catch(() => { });
         } else {
           // Ensure session-scoped streaming events apply strictly to the active session
           const activeSessionId = get().activeSession?.id;
@@ -1427,7 +1427,7 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
             });
           } else if (event.type === 'error') {
             const errMsg = event.data?.error || event.error || (typeof event.data === 'string' ? event.data : 'Execution failed');
-            notifyTurnError(errMsg).catch(() => {});
+            notifyTurnError(errMsg).catch(() => { });
             set((state) => ({
               sessionMessages: [
                 ...state.sessionMessages,
@@ -1444,7 +1444,7 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
             const statusVal = event.data?.status || event.status;
             const msg = event.data?.message || event.message;
             if (statusVal === 'error') {
-              notifyTurnError(msg || 'Execution failed').catch(() => {});
+              notifyTurnError(msg || 'Execution failed').catch(() => { });
               set((state) => ({
                 sessionMessages: [
                   ...state.sessionMessages,
@@ -1459,7 +1459,7 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
               }));
             } else if (statusVal === 'done') {
               if (get().isSendingPrompt) {
-                notifyTurnComplete(get().activeSession?.title || 'Active Session').catch(() => {});
+                notifyTurnComplete(get().activeSession?.title || 'Active Session').catch(() => { });
               }
               set({ isSendingPrompt: false });
               get().fetchSessionArtifacts();
@@ -1489,7 +1489,7 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
     }
 
     try {
-      requestNotificationPermission().catch(() => {});
+      requestNotificationPermission().catch(() => { });
 
       // Restore stored token, user profile, endpoints, and terminal history from persistent storage
       const [storedToken, storedUserJson, storedApi, storedGateway, storedTermHist] = await Promise.all([
@@ -1521,13 +1521,13 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
       let effectiveApi = storedApi || get().apiUrl;
       if (isLocalhostOrLegacy(effectiveApi)) {
         effectiveApi = DEFAULT_DEPLOYED_GATEWAY_URL;
-        setStorageItem(STORAGE_KEY_API, DEFAULT_DEPLOYED_GATEWAY_URL).catch(() => {});
+        setStorageItem(STORAGE_KEY_API, DEFAULT_DEPLOYED_GATEWAY_URL).catch(() => { });
       }
 
       let effectiveGateway = storedGateway || get().gatewayUrl;
       if (isLocalhostOrLegacy(effectiveGateway)) {
         effectiveGateway = DEFAULT_DEPLOYED_GATEWAY_URL;
-        setStorageItem(STORAGE_KEY_GATEWAY, DEFAULT_DEPLOYED_GATEWAY_URL).catch(() => {});
+        setStorageItem(STORAGE_KEY_GATEWAY, DEFAULT_DEPLOYED_GATEWAY_URL).catch(() => { });
       }
 
       if (storedToken) {
@@ -1538,15 +1538,15 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
           apiUrl: effectiveApi,
           gatewayUrl: effectiveGateway,
         });
-        get().fetchUserProfile().catch(() => {});
+        get().fetchUserProfile().catch(() => { });
         await get().connectGateway();
-        get().registerPushNotifications().catch(() => {});
+        get().registerPushNotifications().catch(() => { });
       } else {
         set({
           apiUrl: effectiveApi,
           gatewayUrl: effectiveGateway,
         });
-        get().registerPushNotifications().catch(() => {});
+        get().registerPushNotifications().catch(() => { });
       }
     } catch (err) {
       console.error('[DaemonStore] Init error:', err);
@@ -1638,7 +1638,7 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
       get().fetchMachines(),
     ]);
 
-    get().registerPushNotifications().catch(() => {});
+    get().registerPushNotifications().catch(() => { });
   },
 
   unpairMachine: async (machineId: string) => {
@@ -1686,7 +1686,7 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
       if (targetMachine) {
         set({ activeMachine: targetMachine });
         await mobileP2P.connect(gatewayUrl, token, targetMachine.machineId);
-        get().registerPushNotifications().catch(() => {});
+        get().registerPushNotifications().catch(() => { });
       }
     } catch (err) {
       console.error('[DaemonStore] connectGateway error:', err);
@@ -1699,7 +1699,7 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
       let loginRes: Response | null = null;
       try {
         loginRes = await fetch(`${gatewayUrl}/auth/dev-login`, { method: 'POST' });
-      } catch {}
+      } catch { }
       if (!loginRes || !loginRes.ok) {
         loginRes = await fetch(`${apiUrl}/auth/dev-login`, { method: 'POST' });
       }
@@ -1739,9 +1739,9 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
         isAuthenticated: true,
         currentUser: user || null,
       });
-      get().fetchUserProfile().catch(() => {});
+      get().fetchUserProfile().catch(() => { });
       await get().connectGateway();
-      get().registerPushNotifications().catch(() => {});
+      get().registerPushNotifications().catch(() => { });
       return true;
     } catch (err) {
       console.error('[DaemonStore] loginWithToken error:', err);
@@ -1796,7 +1796,7 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
         currentUser: data.user || null,
       });
       await get().connectGateway();
-      get().registerPushNotifications().catch(() => {});
+      get().registerPushNotifications().catch(() => { });
       return true;
     } catch (err) {
       console.error('[DaemonStore] loginWithGoogle error:', err);
@@ -1832,7 +1832,7 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
     // Update command history: deduplicate, prepend to top, cap at 50
     const currentHist = get().terminalHistory;
     const nextHist = [cleanCmd, ...currentHist.filter((c) => c !== cleanCmd)].slice(0, 50);
-    setStorageItem(STORAGE_KEY_TERMINAL_HISTORY, JSON.stringify(nextHist)).catch(() => {});
+    setStorageItem(STORAGE_KEY_TERMINAL_HISTORY, JSON.stringify(nextHist)).catch(() => { });
 
     set((state) => ({
       isTerminalRunning: true,
@@ -2233,15 +2233,15 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
         gatewayUrl: gateway,
         ...(machineId
           ? {
-              activeMachine: {
-                machineId,
-                name: machineName || 'Paired Machine',
-                platform: 'linux',
-                arch: 'x64',
-                isOnline: true,
-                status: 'online',
-              },
-            }
+            activeMachine: {
+              machineId,
+              name: machineName || 'Paired Machine',
+              platform: 'linux',
+              arch: 'x64',
+              isOnline: true,
+              status: 'online',
+            },
+          }
           : {}),
       });
 
@@ -2281,7 +2281,7 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
           });
         }
       }
-      get().fetchCliWorkers().catch(() => {});
+      get().fetchCliWorkers().catch(() => { });
     } catch (err) {
       console.error('[DaemonStore] refreshStatus error:', err);
     }
@@ -2683,8 +2683,8 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
       const rawList = Array.isArray(resp?.items)
         ? resp.items
         : Array.isArray(resp?.messages)
-        ? resp.messages
-        : [];
+          ? resp.messages
+          : [];
 
       if (rawList.length > 0) {
         // Reverse array so messages appear in ascending chronological order (oldest to latest)
@@ -2778,8 +2778,8 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
       const rawList = Array.isArray(resp?.items)
         ? resp.items
         : Array.isArray(resp?.messages)
-        ? resp.messages
-        : [];
+          ? resp.messages
+          : [];
 
       if (rawList.length > 0) {
         const msgs: RealMessageItem[] = [...rawList].reverse().map((m: any) => ({
@@ -2866,8 +2866,8 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
       const rawList = Array.isArray(resp?.items)
         ? resp.items
         : Array.isArray(resp?.messages)
-        ? resp.messages
-        : [];
+          ? resp.messages
+          : [];
 
       if (rawList.length > 0) {
         // Reverse older slice into ascending order
@@ -2989,8 +2989,8 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
       const effectiveModel = isCodex && (rawModel?.startsWith('gemini') || rawModel?.startsWith('claude'))
         ? 'gpt-5.6-luna'
         : !isCodex && rawModel?.startsWith('gpt')
-        ? 'gemini-3.8-flash-high'
-        : rawModel;
+          ? 'gemini-3.8-flash-high'
+          : rawModel;
 
       if (rawModel !== effectiveModel) {
         set((state) => ({
@@ -3058,8 +3058,8 @@ export const useDaemonStore = create<DaemonStoreState>((set, get) => ({
         const rawList = Array.isArray(resp?.items)
           ? resp.items
           : Array.isArray(resp?.messages)
-          ? resp.messages
-          : [];
+            ? resp.messages
+            : [];
         if (rawList.length > 0) {
           const msgs: RealMessageItem[] = [...rawList].reverse().map((m: any) => ({
             id: m.id,

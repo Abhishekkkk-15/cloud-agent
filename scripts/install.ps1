@@ -2,7 +2,7 @@
 # Cloud Agent Daemon Installer (Windows PowerShell)
 # Installs 'ca' and 'cloud-agent-daemon' on your Windows PC or Server.
 # Usage:
-#   irm https://gateway.cloud-agent.abhishekkkk.in/install.ps1 | iex
+#   irm https://gateway.cloud-agent.abhishekjangid.xyz/install.ps1 | iex
 # ==============================================================================
 
 $ErrorActionPreference = "Stop"
