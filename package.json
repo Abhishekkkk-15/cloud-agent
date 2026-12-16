@@ -15,7 +15,6 @@
     "ca:pair": "pnpm --filter @cloud-agent/daemon pair"
   },
   "devDependencies": {
-    "@types/react": "~19.3.0",
     "prettier": "^3.8.3",
     "tsx": "^4.23.15",
     "turbo": "^2.5.4",
